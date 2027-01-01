@@ -7,7 +7,7 @@ Test JavaScript regular expressions from the command line or JavaScript. Each pa
 Requires Node.js 22 or later.
 
 ```bash
-npm install --global github:charliejamesdevzx/bboy-regex-tester#v1.0.0
+npm install --global github:charliejamesdevzx/bboy-regex-tester#v1.0.1
 ```
 
 ## Command line
