@@ -39,7 +39,9 @@ async function read(file) {
     if (size > MAX_BYTES) throw new RangeError(`Input exceeds ${MAX_BYTES} bytes`);
     chunks.push(chunk);
   }
-  return new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks));
+  // A byte order mark is part of the text in JavaScript, and dropping it would shift every offset.
+  const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
+  return decoder.decode(Buffer.concat(chunks));
 }
 
 /**
@@ -122,7 +124,8 @@ async function main() {
     if ([values.flags, values.text, values.replace, values['max-matches']].some((v) => v != null)) {
       return stop('test accepts only --timeout and --json', 2);
     }
-    const { passed, results } = await runCases(JSON.parse(await read(subject)), { timeoutMs });
+    const text = (await read(subject)).replace(/^\uFEFF/, '');
+    const { passed, results } = await runCases(JSON.parse(text), { timeoutMs });
     if (values.json) console.log(JSON.stringify({ passed, results }, null, 2));
     else printCases(results);
     process.exitCode = passed ? 0 : 1;

@@ -33,7 +33,7 @@ Replacement:
 from 11/2023 to 05/2024
 ```
 
-Positions are JavaScript string offsets, so an emoji counts as two. The default flag is `g`. Without it only the first match is reported, as in JavaScript. A trailing newline in a file is part of the text, so `\w+$` needs the `m` flag to match its last line.
+Positions are JavaScript string offsets, so an emoji counts as two. The default flag is `g`. Without it only the first match is reported, as in JavaScript. A trailing newline in a file is part of the text, so `\w+$` needs the `m` flag to match its last line. A byte order mark at the start of a file is also kept, so `^name` does not match a file that has one before `name`.
 
 A runaway pattern is stopped after one second, or after `--timeout <ms>`:
 

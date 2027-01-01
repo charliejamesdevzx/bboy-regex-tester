@@ -24,6 +24,14 @@ test('prints matches from standard input, a file or --text', () => {
   assert.equal(run(['match', '--', '-\\d'], '-1').status, 0);
 });
 
+test('keeps a byte order mark, so offsets match JavaScript', () => {
+  const file = join(dir, 'bom.txt');
+  writeFileSync(file, '\ufeffname');
+  assert.equal(run(['match', 'name', file]).stdout, 'Match 1 at 1-5: "name"\n');
+  assert.equal(run(['match', 'name'], '\ufeffname').stdout, 'Match 1 at 1-5: "name"\n');
+  assert.equal(run(['match', '^name', file]).status, 1);
+});
+
 test('uses distinct exit codes', () => {
   assert.equal(run(['match', 'b', '--text', 'a']).status, 1);
   assert.equal(run(['match', '(', '--text', 'a']).status, 2);
@@ -67,4 +75,11 @@ test('runs a test-case file', () => {
   writeFileSync(file, '{');
   assert.equal(run(['test', file]).status, 2);
   assert.equal(run(['test', file, '--flags', 'g']).status, 2);
+});
+
+test('accepts a test-case file that starts with a byte order mark', () => {
+  const file = join(dir, 'bom.json');
+  const cases = [{ name: 'n', pattern: '^a$', shouldMatch: ['a'] }];
+  writeFileSync(file, `\ufeff${JSON.stringify(cases)}`);
+  assert.equal(run(['test', file]).status, 0);
 });
