@@ -1,6 +1,6 @@
 {
   "name": "bboy-regex-tester",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Test JavaScript regular expressions in an isolated worker with a hard execution time limit.",
   "keywords": [
     "regex",
